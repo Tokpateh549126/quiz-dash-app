@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#6558d9">
+    <title>My Quiz App</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="scripts.js" defer></script>
+</head>
+<body>
+    <main class="quiz-app">
+        <header class="app-header">
+            <div>
+                <p class="eyebrow">Learning made simple</p>
+                <h1>My Quiz App</h1>
+            </div>
+            <button id="dark-mode-btn" type="button" aria-label="Switch to dark mode">Dark Mode</button>
+        </header>
+
+        <section id="name-entry" class="name-entry" aria-labelledby="name-title">
+            <h2 id="name-title">Ready to test your knowledge?</h2>
+            <p>Enter your name and start the 15-question quiz.</p>
+            <label for="username">Your name</label>
+            <div class="name-controls">
+                <input type="text" id="username" placeholder="Please enter your name" autocomplete="name">
+                <button id="start-btn" type="button">Start Quiz</button>
+            </div>
+            <p id="name-error" class="error-message" role="alert"></p>
+        </section>
+
+        <section id="quiz-page" class="quiz-page" aria-live="polite" hidden>
+            <div class="quiz-status">
+                <p id="welcome-message"></p>
+                <div class="status-items">
+                    <p>Score: <strong id="score">0</strong></p>
+                    <p>Time: <strong id="time">10:00</strong></p>
+                </div>
+            </div>
+
+            <div
+                id="progress-container"
+                class="progress-container"
+                role="progressbar"
+                aria-label="Quiz progress"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="0"
+            >
+                <div id="progress-bar"></div>
+            </div>
+
+            <p id="question-counter" class="question-counter">
+                Question <strong id="current-question">1</strong> of
+                <strong id="total-question">15</strong>
+            </p>
+
+            <article class="question-card">
+                <h2 id="question-text"></h2>
+                <div id="answer-options" class="answer-options"></div>
+                <p id="feedback" class="feedback" role="status"></p>
+            </article>
+
+            <div class="navigation-buttons">
+                <button id="previous-btn" type="button">Previous</button>
+                <button id="next-btn" type="button">Next</button>
+            </div>
+        </section>
+
+        <section id="result-page" class="result-page" aria-labelledby="result-title" hidden>
+            <span class="result-icon" aria-hidden="true">✓</span>
+            <h2 id="result-title">Quiz Complete</h2>
+            <p id="result-message"></p>
+            <div class="result-score">
+                <span>Your score</span>
+                <strong id="final-score">0</strong>
+                <span id="score-total">out of 15</span>
+            </div>
+            <button id="restart-btn" type="button">Try Again</button>
+        </section>
+    </main>
+</body>
+</html>
